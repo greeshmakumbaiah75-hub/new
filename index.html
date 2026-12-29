@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe for Kumari 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #745c7c;
+  background: linear-gradient(135deg, #fff0f7, #f1e2ff, #ffe8f2);
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card {
+  width: 100%;
+  max-width: 780px;
+  padding: 48px 35px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(174,119,181,.16);
+  backdrop-filter: blur(12px);
+  animation: appear 1.2s ease;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #a66eaa;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 58px);
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: clamp(29px, 5vw, 40px);
+  margin-bottom: 25px;
+}
+
+h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 2.05;
+  margin: 16px 0;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  color: #c07eac;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  color: #c07eac;
+  margin-top: 28px;
+}
+
+button {
+  border: none;
+  border-radius: 50px;
+  padding: 14px 27px;
+  margin: 10px 5px;
+  background: linear-gradient(110deg, #c17ac8, #ed9abb);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(185,115,185,.2);
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(185,115,185,.3);
+}
+
+.secondary {
+  background: white;
+  color: #a16fa5;
+}
+
+.envelope {
+  font-size: 105px;
+  margin: 20px 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+.small-heart {
+  color: #d58cb7;
+  font-size: 23px;
+}
+
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 17px;
+  margin-top: 30px;
+}
+
+.reason {
+  background: #fff0fa;
+  border: 1px solid #f7d9ed;
+  border-radius: 22px;
+  padding: 23px 15px;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.reason:hover {
+  transform: translateY(-5px);
+  background: #fce6f6;
+}
+
+.reason p { display: none; font-size: 13px; }
+
+.reason.active p { display: block; }
+
+.distance {
+  font-size: 35px;
+  margin: 25px 0;
+}
+
+.music-card {
+  width: 100%;
+  max-width: 780px;
+  padding: 45px 30px;
+  background: rgba(255,255,255,.76);
+  border-radius: 32px;
+  box-shadow: 0 15px 45px rgba(174,119,181,.16);
+  text-align: center;
+}
+
+.music-icon {
+  font-size: 65px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.music-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(36px, 7vw, 55px);
+  color: #c07eac;
+  margin: 20px 0;
+}
+
+.music-status {
+  color: #a47da7;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.progress {
+  width: 90%;
+  max-width: 400px;
+  accent-color: #c17ac8;
+  margin: 20px auto 8px;
+}
+
+.song-time {
+  font-size: 12px;
+  color: #a47da7;
+}
+
+.heart {
+  position: fixed;
+  bottom: -35px;
+  pointer-events: none;
+  z-index: 0;
+  animation: rise 9s linear forwards;
+  opacity: .75;
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: float 4s ease-in-out infinite;
+}
+
+.top-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+footer {
+  padding: 28px 15px;
+  text-align: center;
+  color: #a17ca4;
+  font-size: 13px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+@media(max-width: 600px) {
+  .card, .music-card { padding: 35px 20px; }
+  p { font-size: 14px; }
+  .script { font-size: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<section id="home">
+  <div class="card">
+    <div class="envelope">💌</div>
+    <h1>Hey Kumariiii!</h1>
+    <p>A little universe, created with countless feelings, memories and a heart full of gratitude.</p>
+    <p>Some people are not just a part of our story. They become a beautiful chapter of it. 💜</p>
+    <button onclick="openLetter()">Open Your Little World ✨</button>
+    <div class="signature">A letter from Gamyamma 💗</div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="card">
+    <h2>Dear Kumari 💜</h2>
+
+    <p>
+      I honestly don't know where to begin or how to put all these
+      feelings into words. Sometimes, a person enters our life
+      unexpectedly and slowly becomes someone we genuinely
+      don't want to lose.
+    </p>
+
+    <p>
+      You are one of the best people I have ever met. Even when
+      I get angry, even when I scold you badly, even when my
+      words don't come out right, you still tolerate me and
+      talk to me with kindness.
+    </p>
+
+    <p>
+      You never want to hurt me. You always try to understand
+      me, listen to me and make sure that I feel okay.
+      That means more than you probably realise.
+    </p>
+
+    <p>
+      I know I am not always easy to understand. Sometimes
+      I overthink, sometimes I get irritated, and sometimes
+      I cannot explain what is happening inside my mind.
+      But you have shown patience through all those moments.
+    </p>
+
+    <p>
+      Your care is present in little things. Your words,
+      your suggestions, your patience and the way you
+      handle my moods have become memories I truly value.
+    </p>
+
+    <p>
+      I may not say thank you every time, but please know
+      that I notice the little things. I appreciate your
+      efforts, your presence and the kindness you show me.
+    </p>
+
+    <p>
+      I don't know what the future holds, but I am genuinely
+      grateful that our paths crossed. Some connections are
+      difficult to explain, and perhaps that is what makes
+      them so meaningful.
+    </p>
+
+    <p>
+      You will always be someone whose kindness I remember.
+      Thank you for being patient with me and for being
+      such a beautiful part of this journey.
+    </p>
+
+    <div class="signature">With endless gratitude 💗</div>
+  </div>
+</section>
+
+<!-- OUR SONG: ONLY NEW ADDITION -->
+<section id="ourSong">
+  <div class="music-card">
+    <div class="music-icon">🎵💜</div>
+    <h2>Our Little Song</h2>
+
+    <div class="music-title">Nannavale Nee Nannavale</div>
+    <p>Chandan Shetty</p>
+
+    <p>
+      Some melodies become special because of the memories
+      and people we associate with them. 🌷
+    </p>
+
+    <audio id="mySong" preload="metadata">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="playButton" onclick="playSong()">🎶 Play Our Song 💗</button>
+    <button class="secondary" onclick="pauseSong()">Pause</button>
+
+    <br>
+
+    <input
+      class="progress"
+      id="songProgress"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+      step="0.1"
+      oninput="seekSong(this.value)"
+    >
+
+    <div class="song-time" id="songTime">0:00 / 0:00</div>
+
+    <div class="music-status" id="musicStatus">
+      A little melody, just for this moment. 💜
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL REASONS -->
+<section id="special">
+  <div class="card">
+    <h2>Why You're So Special 🦋</h2>
+    <p>Six little reasons, and many more that words cannot explain.</p>
+
+    <div class="reason-grid">
+
+      <div class="reason" onclick="revealReason(this)">
+        <h3>🌷 Your Kindness</h3>
+        <p>You have a way of making people feel valued and understood.</p>
+      </div>
+
+      <div class="reason" onclick="revealReason(this)">
+        <h3>💜 Your Patience</h3>
+        <p>Even when I get irritated, you still try to talk gently.</p>
+      </div>
+
+      <div class="reason" onclick="revealReason(this)">
+        <h3>🦋 Your Care</h3>
+        <p>You care in ways that make ordinary moments meaningful.</p>
+      </div>
+
+      <div class="reason" onclick="revealReason(this)">
+        <h3>✨ Your Guidance</h3>
+        <p>Your suggestions help me think differently and move forward.</p>
+      </div>
+
+      <div class="reason" onclick="revealReason(this)">
+        <h3>🌸 Your Understanding</h3>
+        <p>You try to understand instead of making me feel judged.</p>
+      </div>
+
+      <div class="reason" onclick="revealReason(this)">
+        <h3>💗 Simply You</h3>
+        <p>Because your presence itself has become something special.</p>
+      </div>
+
+    </div>
+
+    <div class="signature">There are many more reasons... 🥹</div>
+  </div>
+</section>
+
+<!-- DISTANCE -->
+<section id="distance">
+  <div class="card">
+    <h2>Miles Apart, Still Close 💌</h2>
+
+    <div class="distance">🌍</div>
+
+    <h2>Mumbai ✨ Bengaluru</h2>
+
+    <p>
+      Miles may separate two places, but they cannot decide
+      how meaningful a connection can be.
+    </p>
+
+    <p>
+      Sometimes distance teaches us that meaningful moments
+      are not measured by how often people meet, but by the
+      kindness, understanding and memories they share.
+    </p>
+
+    <p>
+      Even when life gets busy and days pass by, some people
+      remain special in our thoughts.
+    </p>
+
+    <p>
+      This little universe is a reminder that genuine
+      kindness is never forgotten.
+    </p>
+
+    <div class="signature">Distance is just a number. 💜</div>
+  </div>
+</section>
+
+<!-- NEW YEAR WISHES -->
+<section id="wishes">
+  <div class="card">
+    <h2>A New Year Full of Beautiful Things 🎆</h2>
+
+    <p>
+      As another year begins, I wish you nothing but
+      happiness, peace and success.
+    </p>
+
+    <p>🌸 May your heart always find peace.</p>
+    <p>✨ May your hard work bring wonderful results.</p>
+    <p>💜 May you discover opportunities that make you grow.</p>
+    <p>🌈 May difficult days become lessons and stronger beginnings.</p>
+    <p>🦋 May you always be surrounded by genuine people.</p>
+    <p>💗 May you never forget how much your kindness matters.</p>
+    <p>🌷 May life give you countless reasons to smile.</p>
+
+    <h1 style="margin-top:35px;">Happy New Year 2027!</h1>
+
+    <div class="signature">A beautiful year ahead! 🥂</div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section id="promise">
+  <div class="card">
+    <h2>A Little Promise 💗</h2>
+
+    <p>
+      I cannot promise that every day will be perfect.
+      Life will bring changes, responsibilities,
+      unexpected situations and busy days.
+    </p>
+
+    <p>
+      But I hope we never forget the kindness, respect
+      and beautiful memories that made this connection
+      meaningful in the first place.
+    </p>
+
+    <p>
+      I hope you always find reasons to smile, courage
+      to face difficult moments and people who value
+      you as much as you deserve.
+    </p>
+
+    <p>
+      And whenever you look back at this little website,
+      I hope you remember that someone genuinely
+      appreciated your patience, your care and the
+      goodness you brought into their life.
+    </p>
+
+    <p>
+      Thank you for never making me feel that my feelings
+      were a burden. Thank you for listening, guiding
+      and being kind even when I wasn't at my best.
+    </p>
+
+    <p>
+      Please take care of yourself, keep growing,
+      keep believing in your dreams and never lose
+      the beautiful kindness that makes you who you are.
+    </p>
+
+    <div class="signature">A promise wrapped in gratitude 💜</div>
+  </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section id="final">
+  <div class="card">
+    <div style="font-size:65px;">🥹💜</div>
+
+    <h1>Thank You, Kumariiii!</h1>
+
+    <p>
+      For your patience when I was difficult,
+      your kindness when I needed understanding,
+      and your care in all those little moments.
+    </p>
+
+    <p>
+      I hope this little corner of the internet
+      reminds you that you are appreciated.
+    </p>
+
+    <h2 style="margin-top:30px;">Happy New Year 2027 🎉</h2>
+
+    <button onclick="finalReveal()">One Last Little Surprise 💌</button>
+
+    <div id="finalMessage" style="display:none;">
+      <p>
+        Some people become beautiful memories without
+        even trying. Thank you for being one of those
+        people in my journey. May your future be filled
+        with peace, happiness and everything you dream of. 🌸
+      </p>
+      <div class="script">You are appreciated. 💗</div>
+    </div>
+
+    <div class="signature">Your Gamyamma 💜</div>
+  </div>
+</section>
+
+<footer>
+  Made with a little universe of feelings 💗
+  <br>
+  A letter from Gamyamma · 2027
+</footer>
+
+<button class="top-button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ↑
+</button>
+
+<script>
+function openLetter() {
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function revealReason(card) {
+  card.classList.toggle("active");
+}
+
+function finalReveal() {
+  const message = document.getElementById("finalMessage");
+  message.style.display = "block";
+  celebrate();
+}
+
+function celebrate() {
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+
+    heart.textContent = ["💗", "💜", "✨", "🌸", "💕"][
+      Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = "23px";
+    heart.style.zIndex = "20";
+    heart.style.pointerEvents = "none";
+    heart.style.transition = "transform 4s linear, opacity 4s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.style.transform = "translateY(-110vh) rotate(360deg)";
+      heart.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => heart.remove(), 4200);
+  }
+}
+
+/* LOCAL MP3 MUSIC PLAYER */
+const song = document.getElementById("mySong");
+const playButton = document.getElementById("playButton");
+const statusText = document.getElementById("musicStatus");
+const progress = document.getElementById("songProgress");
+const timeDisplay = document.getElementById("songTime");
+
+function playSong() {
+  song.play()
+    .then(() => {
+      statusText.textContent = "🎶 Playing our little song... 💜";
+      playButton.textContent = "🎵 Song Playing...";
+    })
+    .catch(() => {
+      statusText.textContent =
+        "Song could not load. Please check song.mp3 in your website folder.";
+    });
+}
+
+function pauseSong() {
+  song.pause();
+  playButton.textContent = "🎶 Play Our Song 💗";
+  statusText.textContent = "Paused for a little moment. 💜";
+}
+
+function seekSong(value) {
+  if (Number.isFinite(song.duration)) {
+    song.currentTime = Number(value);
+  }
+}
+
+function formatTime(value) {
+  if (!Number.isFinite(value)) return "0:00";
+
+  const minutes = Math.floor(value / 60);
+  const seconds = Math.floor(value % 60).toString().padStart(2, "0");
+
+  return minutes + ":" + seconds;
+}
+
+function updateSong() {
+  if (Number.isFinite(song.duration)) {
+    progress.max = song.duration;
+    progress.value = song.currentTime;
+  }
+
+  timeDisplay.textContent =
+    formatTime(song.currentTime) + " / " + formatTime(song.duration);
+}
+
+song.addEventListener("loadedmetadata", updateSong);
+song.addEventListener("timeupdate", updateSong);
+
+song.addEventListener("ended", () => {
+  playButton.textContent = "🎶 Play Again 💗";
+  statusText.textContent = "A beautiful melody, a beautiful memory. 💜";
+});
+
+song.addEventListener("error", () => {
+  statusText.textContent =
+    "Could not find song.mp3. Check its name and location.";
+});
+
+/* FLOATING HEARTS */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  heart.textContent = ["💗", "💜", "💕", "✨", "🌸"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 17) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}, 900);
+</script>
+
+</body>
+</html>
